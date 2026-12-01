@@ -3,8 +3,8 @@
 
 # Define the themes and foot configuration path
 THEMES=(
-    "/usr/share/foot/themes/tempus-past"
-    "/usr/share/foot/themes/tempus-classic"
+    "/usr/share/foot/themes/catppuccin-latte"
+    "/usr/share/foot/themes/catppuccin-frappe"
 )
 FOOT_CONFIG="$HOME/.config/foot/foot.ini"
 

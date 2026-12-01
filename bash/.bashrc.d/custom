@@ -14,7 +14,7 @@ eval "$(dircolors)"
 # alias rm='rm -I'
 # alias cp='cp -i'
 # alias mv='mv -i'
-export PS1="\[\e[35m\]\u\[\e[m\]@\[\e[36m\]\h\[\e[m\]:\w\[\e[93m\]\\$\[\e[m\] "
+export PS1="\[\e[38;5;166m\]\u\[\e[0m\]@\[\e[38;5;108m\]\h\[\e[0m\]:\[\e[38;5;101m\]\w\[\e[38;5;172m\]\\$\[\e[0m\] "
 # alias upev='sudo apt update -y && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt clean -y && sudo apt autoclean -y'
 alias c='clear'
 
