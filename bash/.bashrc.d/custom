@@ -14,7 +14,30 @@ eval "$(dircolors)"
 # alias rm='rm -I'
 # alias cp='cp -i'
 # alias mv='mv -i'
-export PS1="\[\e[38;5;166m\]\u\[\e[0m\]@\[\e[38;5;108m\]\h\[\e[0m\]:\[\e[38;5;101m\]\w\[\e[38;5;172m\]\\$\[\e[0m\] "
+# Initialize current theme
+darkman get > "$HOME/.cache/darkman-mode" 2>/dev/null
+
+# Update prompt colors before each prompt
+__update_prompt_theme() {
+    local mode
+    mode=$(<"$HOME/.cache/darkman-mode")
+
+    if [[ "$mode" == "light" ]]; then
+        PS1_USER_COLOR='38;2;254;100;11'
+        PS1_HOST_COLOR='38;2;23;146;153'
+        PS1_PATH_COLOR='38;2;30;102;245'
+        PS1_PROMPT_COLOR='38;2;136;57;239'
+    else
+        PS1_USER_COLOR='38;2;239;159;118'
+        PS1_HOST_COLOR='38;2;129;200;190'
+        PS1_PATH_COLOR='38;2;140;170;238'
+        PS1_PROMPT_COLOR='38;2;202;158;230'
+    fi
+}
+
+PROMPT_COMMAND="__update_prompt_theme${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+
+PS1='\[\e[${PS1_USER_COLOR}m\]\u\[\e[0m\]@\[\e[${PS1_HOST_COLOR}m\]\h\[\e[0m\]:\[\e[${PS1_PATH_COLOR}m\]\w\[\e[${PS1_PROMPT_COLOR}m\]\\$\[\e[0m\] '
 # alias upev='sudo apt update -y && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt clean -y && sudo apt autoclean -y'
 alias c='clear'
 
