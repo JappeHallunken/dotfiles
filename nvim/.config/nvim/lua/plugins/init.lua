@@ -37,15 +37,6 @@ return {
     },
   },
   {
-    "thesimonho/kanagawa-paper",
-    branch = "neovim",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      require("kanagawa-paper").setup {}
-    end,
-  },
-  {
     "epwalsh/pomo.nvim",
     lazy = true,
     cmd = { "TimerStart", "TimerRepeat", "TimerSession" },
