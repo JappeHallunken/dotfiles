@@ -160,26 +160,6 @@ return {
       require("spectre").setup()
     end,
   },
-  {
-    "CopilotC-Nvim/CopilotChat.nvim",
-    branch = "main",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
-    build = "make tiktoken",
-    cmd = {
-      "CopilotChat",
-      "CopilotChatToggle",
-    },
-    keys = {
-      {
-        "<leader>cc",
-        "<cmd>CopilotChatToggle<cr>",
-        desc = "Copilot Chat",
-      },
-    },
-    opts = {},
-  },
 }
 -- {
 --   "echasnovski/mini.nvim",

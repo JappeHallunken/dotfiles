@@ -10,8 +10,19 @@ M.base46 = {
   theme_toggle = { "gruvbox", "gruvbox_light" },
 
   hl_override = {
-  	Comment = { italic = true },
-  	["@comment"] = { italic = true },
+    Comment = { italic = true },
+    ["@comment"] = { italic = true },
+
+    Visual = {
+      bg = "#d5c4a1",
+      fg = "#3c3836",
+    },
+
+    TelescopeMatching = {
+      fg = "#282828",
+      bg = "#d5c4a1",
+      bold = true,
+    },
   },
 }
 
