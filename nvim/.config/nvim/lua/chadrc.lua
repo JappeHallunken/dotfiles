@@ -6,8 +6,8 @@
 local M = {}
 
 M.base46 = {
-  theme = "flex-light",
-  theme_toggle = { "gruvchad", "flex-light" },
+  theme = "catppuccin",
+  theme_toggle = { "gruvchad", "catppuccin" },
 
   hl_override = {
     Comment = { italic = true },

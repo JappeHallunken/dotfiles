@@ -23,12 +23,12 @@ __update_prompt_theme() {
     mode=$(<"$HOME/.cache/darkman-mode")
 
     if [[ "$mode" == "light" ]]; then
-        PS1_USER_COLOR='38;2;254;100;11'
+        PS1_USER_COLOR='38;2;210;15;57'
         PS1_HOST_COLOR='38;2;23;146;153'
         PS1_PATH_COLOR='38;2;30;102;245'
         PS1_PROMPT_COLOR='38;2;136;57;239'
     else
-        PS1_USER_COLOR='38;2;239;159;118'
+        PS1_USER_COLOR='38;2;231;130;132'
         PS1_HOST_COLOR='38;2;129;200;190'
         PS1_PATH_COLOR='38;2;140;170;238'
         PS1_PROMPT_COLOR='38;2;202;158;230'
