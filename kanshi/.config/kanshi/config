@@ -21,7 +21,7 @@ profile aoc {
         position 0,0
     }
 
-    exec swaymsg workspace 1, move workspace to HDMI-A-1, workspace 2, move workspace to eDP-1
+    exec swaymsg workspace 2, move workspace to HDMI-A-1, workspace 1, move workspace to eDP-1
 }
 
 # only eDP
