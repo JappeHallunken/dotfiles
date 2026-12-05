@@ -92,7 +92,7 @@ input "1267:12918:ELAN07B9:00_04F3:3276_Touchpad" {
 
 input type:keyboard {
     xkb_layout "us,de"
-    xkb_variant "custom,"
+    xkb_variant "intl,"
     xkb_options caps:escape
 }
 

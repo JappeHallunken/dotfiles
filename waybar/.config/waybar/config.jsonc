@@ -8,11 +8,11 @@
     "disk",
     "temperature",
     "sway/mode",
-    "mpris",
     "custom/timer",
     "idle_inhibitor",
     "backlight",
-    "sway/scratchpad"
+    "sway/scratchpad",
+    "mpris"
     // "custom/media",
     //"sway/window"
   ],
@@ -22,6 +22,7 @@
     "pulseaudio",
     "network",
     "keyboard-state",
+    "sway/language",
     "battery"
   ],
   "reload_style_on_change": true,
@@ -67,6 +68,12 @@
     "on-click": "swaymsg scratchpad show",
     "on-click-right": "~/.config/waybar/scripts/scratchpad-menu"
   },
+  "sway/language": {
+    "format": "  {short}",
+    "tooltip": true,
+    "tooltip-format": "{long}",
+    "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
+},
   "idle_inhibitor": {
     "format": "{icon}",
     "format-icons": {
@@ -160,7 +167,7 @@
     "on-click": "~/.local/bin/pavucontrol-darkman"
   },
   "mpris": {
-    "max-length": 30,
+    "max-length": 50,
     "format": "{player_icon} {dynamic}",
     "format-paused": "{status_icon} <i>{dynamic}</i>",
     "player-icons": {
