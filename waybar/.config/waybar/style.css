@@ -1,3 +1,5 @@
+@import "frappe.css";
+
 * {
   /* all: initial; */
   font-family: "GoMono Nerd Font", "Tinos Nerd Font", Roboto, Helvetica, Arial,
@@ -5,12 +7,12 @@
   font-size: 14px;
   border: none;
   min-height: 22px;
-  color: #ffeedd;
+  color: @text;
 }
 
 window#waybar,
 tooltip {
-  background: rgba(0, 0, 0, 0.8);
+  background: alpha(@base, 0.95);
   margin: 5px;
 }
 
@@ -35,7 +37,7 @@ menuitem:hover {
   background: rgba(255, 255, 255, 0.1);
 }
 separator {
-  background: rgba(122, 122, 122, 0.8);
+  background: #ff0000;
   min-height: 5px;
   border-radius: 0.3em;
 }
@@ -45,34 +47,34 @@ menu,
 menuitem,
 popover,
 popover contents {
-  background-color: #2b2b2b;
-  color: #ffffff;
+  background-color: @surface0;
+  color: @text;
 }
 
 /* Hover-Zustand */
 menuitem:hover {
-  background-color: #444444;
-  color: #ffffff;
+  background-color: @surface1;
+  color: @text;
 }
 
 .modules-left,
 .modules-right {
-  background: rgba(34, 50, 73, 0.5);
+  background: alpha(@mantle, 0.9);
 }
 
 .modules-center {
-  background: rgba(147, 80, 86, 0.5);
-  border: 1px solid #333;
+  background: alpha(@surface0, 0.9);
+  border: 1px solid @surface1;
 }
 
 .modules-right {
-  padding-left: 5px;
+  /* padding-left: 5px; */
   border-radius: 0.6rem 0 0 0.6rem;
   /* margin-top: 1px; */
 }
 
 .modules-center {
-  padding: 0 0px;
+  /* padding: 0 0px; */
   /* margin-top: 1px; */
   border-radius: 0.6rem;
 }
@@ -80,7 +82,7 @@ menuitem:hover {
 .modules-left {
   border-radius: 0 0.6rem 0.6rem 0;
   /* margin-top: 1px; */
-  padding-right: 5px;
+  /* padding-right: 5px; */
 }
 
 #battery,
@@ -95,6 +97,7 @@ menuitem:hover {
 #backlight,
 #cpu,
 #temperature,
+#custom-timer,
 #custom-weather,
 #idle_inhibitor,
 #jack,
@@ -102,9 +105,11 @@ menuitem:hover {
 #window,
 #workspaces,
 #clock,
-#language {
-  padding: 0 0.4rem;
-  border-right: 2px solid rgba(1, 1, 1, 0.3);
+#language,
+#mpris,
+#keyboard-state {
+  /* padding: 0 0.4rem; */
+  border-right: 2px solid alpha(@lavender, 0.05);
 }
 
 #mpris,
@@ -112,14 +117,10 @@ menuitem:hover {
 #battery {
   border-right: none;
 }
-/* #pulseaudio { */
-/*   padding-top: 1px; */
-/* } */
 
 #temperature.critical,
 #pulseaudio.muted {
-  /* color: #000; */
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: alpha(@red, 0.35);
 }
 
 #workspaces button:hover {
@@ -130,22 +131,22 @@ menuitem:hover {
 
 #clock,
 #window > * {
-  color: rgb(255, 255, 200);
+  color: @rosewater;
 }
 
 #battery.charging {
-  color: #ffffff;
-  background-color: #26a65b;
+  color: @base;
+  background-color: @green;
 }
 
 #battery.warning:not(.charging) {
-  background-color: #ccbe61;
-  color: black;
+  background-color: @yellow;
+  color: @base;
 }
 
 #battery.critical:not(.charging) {
-  background-color: #f53c3c;
-  color: #ffffff;
+  background-color: @red;
+  color: @base;
   animation-name: blink;
   animation-duration: 0.5s;
   animation-timing-function: linear;
@@ -155,32 +156,19 @@ menuitem:hover {
 
 @keyframes blink {
   to {
-    background-color: #ffffff;
-    color: #000000;
+    background-color: @text;
+    color: @base;
   }
 }
 
 #network.disconnected {
-  background-color: #a31;
+  background-color: @red;
 }
-
-/* #tray { */
-/*   background-color: rgba(0, 0, 0, 1); */
-/* } */
-/**/
-/* #tray > .passive { */
-/*   -gtk-icon-effect: dim; */
-/* } */
-/**/
-/* #tray > .needs-attention { */
-/*   -gtk-icon-effect: highlight; */
-/*   background-color: #eb4d4b; */
-/* } */
 
 /* Kalender-Hintergrund */
 #calendar {
-  background-color: #1e1e2e;
-  color: #cdd6f4;
+  background-color: @base;
+  color: @text;
   border-radius: 8px;
   padding: 5px;
 }
@@ -188,7 +176,7 @@ menuitem:hover {
 /* Header (Wochentage) */
 #calendar > box > label.header {
   font-weight: bold;
-  color: #89b4fa;
+  color: @blue;
 }
 
 /* Tage vom aktuellen Monat */
@@ -200,52 +188,40 @@ menuitem:hover {
 
 /* Heute farbig hervorheben */
 #calendar > box > label.today {
-  background-color: #f38ba8; /* Highlight */
-  color: #ffffff;
+  background-color: @pink;
+  color: @base;
   font-weight: bold;
 }
 
 /* Tage aus anderem Monat etwas ausgrauen */
 #calendar > box > label.other-month {
-  color: #585b70;
+  color: @overlay0;
 }
 
 #idle_inhibitor.activated {
-  background-color: rgba(0, 0, 0, 0.2);
-}
-
-#keyboard-state {
-  padding: 0 0px;
-  margin: 0 0px;
-  min-width: 16px;
+  background-color: @surface0;
 }
 
 #keyboard-state > label {
-  padding: 0 5px;
+  padding: 0;
 }
 
 #keyboard-state > label.locked {
-  background: rgba(0, 0, 0, 0.2);
-}
-
-#scratchpad,
-#mpris {
-  background: rgba(0, 0, 0, 0.2);
-}
-
-#mpris {
-  padding: 0 0 0 0.3rem;
+  background: alpha(@surface0, 0.7);
 }
 
 #scratchpad.empty {
   background-color: transparent;
 }
 .timer {
-  color: #efefef;
-  margin: 0 2px;
-  padding: 0 5px;
+  color: @text;
 }
 
 /* #language { */
 /*     min-width: 20px; */
 /* } */
+
+#waybar .module {
+  margin: 0;
+  padding: 0 8px;
+}
