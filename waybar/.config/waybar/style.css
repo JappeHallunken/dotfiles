@@ -207,6 +207,10 @@ menuitem:hover {
 }
 
 #keyboard-state > label {
+  padding: 0 4px;
+}
+
+#keyboard-state {
   padding: 0;
 }
 
@@ -215,11 +219,12 @@ menuitem:hover {
 }
 
 #keyboard-state > label + label {
-  margin-left: 8px;
+  margin-left: 4px;
 }
 
 #keyboard-state > label.locked {
   background: alpha(@surface0, 0.7);
+  box-shadow: 4px 0 0 alpha(@surface0, 0.7);
 }
 
 #scratchpad.empty {
