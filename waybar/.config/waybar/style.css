@@ -134,6 +134,10 @@ menuitem:hover {
   color: @rosewater;
 }
 
+#clock {
+  font-weight: bold;
+}
+
 #battery.charging {
   color: @base;
   background-color: @green;
@@ -206,6 +210,14 @@ menuitem:hover {
   padding: 0;
 }
 
+#tray {
+  padding-left: 8px;
+}
+
+#keyboard-state > label + label {
+  margin-left: 8px;
+}
+
 #keyboard-state > label.locked {
   background: alpha(@surface0, 0.7);
 }
@@ -223,5 +235,5 @@ menuitem:hover {
 
 #waybar .module {
   margin: 0;
-  padding: 0 8px;
+  padding: 0 4px;
 }

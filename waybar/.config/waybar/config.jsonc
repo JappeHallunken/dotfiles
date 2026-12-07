@@ -82,7 +82,7 @@
     }
   },
   "tray": {
-    "spacing": 10
+    "spacing": 6
   },
   "clock": {
     "format": "{:%H:%M:%S}",
@@ -142,9 +142,9 @@
     "format-icons": ["󰁺", "󰁼", "󰁾", "󰂁", "󰁹"]
   },
    "network": {
-        "format-wifi": "   {essid}({signalStrength}%)",
+        "format-wifi": " {signalStrength}%",
         "format-ethernet": "󰈀 {ipaddr}/{cidr}",
-        "tooltip-format": "󰔦 {ifname} via {gwaddr}",
+        "tooltip-format": "󰔦 {essid} ({signalStrength}%)\n{ifname} via {gwaddr}",
         "format-linked": "󰀦 {ifname} (No IP)",
         "format-disconnected": "⚠ Disconnected",
         "format-alt": "{ifname}: {ipaddr}/{cidr} "
